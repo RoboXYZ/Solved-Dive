@@ -1,14 +1,18 @@
 # Solved-Dive
 
-**Two camera views and a mouse to control a simulated robot arm.**
+**From Computer Use to Robot Use · CUA → RUA**
 
 [中文说明](docs/README.zh-CN.md) · [Quick start](#quick-start) · [Controls](#controls) · [Skydive integration](docs/development.md) · [GPL-3.0-only](LICENSE)
 
-Click in the overhead view to pick a spot. Click in the side view to set its height. Now you can draw a path through the scene or turn the wrist while keeping the gripper center in place.
+Solved-Dive gives computer-use agents a new way to control a simulated robot arm through the same browser interface people use. The agent sees two RGB views and acts with familiar gestures. Solved-Dive turns those gestures into 3D motion and shows the result in the next camera frames.
+
+**Two clicks place a 3D waypoint.** Click the handle from above, then set its height from the side. Drag the path to clear the drawer lip. Double-click the dial to turn the wrist in place, or the gripper to grasp.
 
 [![The gripper turns toward the handle, pulls the middle drawer open, picks up the cream cheese and drops it inside.](docs/drawer.gif)](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4)
 
 **Open a drawer and put the cream cheese inside** · [Watch the full 67-second recording](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4) · [Replay the mouse actions](tests/drawer.cjs)
+
+**32 gestures from setup to retreat** · 26 single clicks and 6 double-clicks, including mode switches. Two double-clicks turn the wrist and four open or close the gripper. The controller handles the joint motion.
 
 The GIF plays at 4×. The recording shows one continuous run at 2× simulation pacing, using scripted browser clicks on seed 41. Both turns finished on the first attempt, with final errors of 0.06° and 0.07°. The last overhead view shows the cheese in the drawer. This is a custom goal on a LIBERO scene, judged visually. It does not measure autonomous model performance.
 
