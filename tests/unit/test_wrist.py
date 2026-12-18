@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 from scipy.spatial.transform import Rotation
-from wrist import aim_target
+from solved_dive.control.wrist import aim_target
 
 
 class WristTest(unittest.TestCase):

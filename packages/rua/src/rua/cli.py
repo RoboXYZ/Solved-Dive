@@ -23,7 +23,7 @@ def main():
 
             return start(sys.argv[2:])
         if sys.argv[1:2] in (["skydive"], ["vision"], ["local"]):
-            from examples.pads import cli
+            from .pads import cli
 
             return cli([*sys.argv[2:], "--provider", sys.argv[1]])
         args = parser.parse_args()

@@ -24,3 +24,4 @@ Added a LIBERO browser console, dual-view waypoint and trajectory control,
 wrist aiming, RGB streaming, tests and recordings. Adapted examples/pads.py
 into dual.py for orthogonal waypoint input. The upstream notice above
 applies to skydive-RUA. RoboXYZ maintains this independent project.
+2026-12-19: reorganized the RUA Python sources and Go worker under packages/rua. The CLI now imports the bundled pad example via a relative import.

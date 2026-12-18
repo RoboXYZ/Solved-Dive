@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """RoboParty Policy / Skydive adapter. Talks only to the local simulator."""
 
+import os
 import base64, io, json, time, sys, urllib.request as http
 from math import cos, sin, radians
 
@@ -21,7 +22,7 @@ profile = Profile(
     action_timeout=40,
     max_actions=90,
 )
-url = "http://127.0.0.1:8791/"
+url = f"http://127.0.0.1:{int(os.getenv('DEPTH_PORT', '8791'))}/"
 
 
 def read():

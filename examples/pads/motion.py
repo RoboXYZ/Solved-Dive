@@ -5,7 +5,7 @@ import json
 import sys
 import numpy as np
 import mujoco as mj
-from examples.pads import world, Judge
+from rua.pads import world, Judge
 
 HOME = np.array([0.0, 0.0, 126.0])
 

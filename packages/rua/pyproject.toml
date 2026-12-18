@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rua-policy"
+version = "0.3.0+solved.dive"
+description = "RoboParty RUA adapter bundled with Solved-Dive"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["numpy>=1.26", "Pillow>=10.1"]
+
+[project.scripts]
+rua = "rua.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

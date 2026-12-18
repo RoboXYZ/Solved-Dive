@@ -1,0 +1,27 @@
+skydive-RUA
+Copyright (C) 2026 RoboParty
+
+This program is free software. You can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, version 3 only (SPDX-License-Identifier: GPL-3.0-only).
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+more details.
+
+You should have received a copy of the GNU General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+
+The full license is in LICENSE. See THIRD_PARTY_NOTICES.md for separately
+installed components. Project source and issue tracker:
+https://github.com/Roboparty/skydive-RUA
+
+Solved-Dive
+https://github.com/RoboXYZ/Solved-Dive
+Changes by RoboXYZ contributors, 2026-12-19, GPL-3.0-only.
+Added a LIBERO browser console, dual-view waypoint and trajectory control,
+wrist aiming, RGB streaming, tests and recordings. Adapted examples/pads.py
+into dual.py for orthogonal waypoint input. The upstream notice above
+applies to skydive-RUA. RoboXYZ maintains this independent project.
+2026-12-19: reorganized the RUA Python sources and Go worker under packages/rua. The CLI now imports the bundled pad example via a relative import.

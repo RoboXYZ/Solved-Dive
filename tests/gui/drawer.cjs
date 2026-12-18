@@ -4,7 +4,6 @@ const { chromium } = require("playwright"),
 (async () => {
   fs.mkdirSync(".tmp/gui", { recursive: true });
   const name = ".tmp/gui/drawer",
-    record = true,
     w = 1600,
     h = 1000;
   const browser = await chromium.launch({ args: ["--enable-gpu"] });
@@ -16,7 +15,8 @@ const { chromium } = require("playwright"),
   try {
     const p = await c.newPage();
     p.setDefaultTimeout(8000);
-    p.on("pageerror", (e) => console.error("ERROR", e.message));
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
     const start = Date.now(),
       stamp = (...v) =>
         console.log(((Date.now() - start) / 1000).toFixed(2), ...v);
@@ -38,7 +38,7 @@ const { chromium } = require("playwright"),
     let x = 850,
       y = 90;
     const move = async (a, b, t = 400) => {
-      let n = record ? Math.max(1, Math.round(t / 30)) : 1;
+      let n = Math.max(1, Math.round(t / 30));
       for (let j = 1; j <= n; j++) {
         let z = j / n;
         z = z * z * (3 - 2 * z);
@@ -58,11 +58,11 @@ const { chromium } = require("playwright"),
         if (await el(id).isDisabled()) throw Error("disabled " + id);
         await move(...(await pos(id, u, v)));
       } else await move(id, u);
-      await wait(record ? 92 : 35);
+      await wait(92);
       await p.mouse.down();
-      await wait(record ? 64 : 20);
+      await wait(64);
       await p.mouse.up();
-      await wait(record ? 135 : 140);
+      await wait(135);
     };
     const shot = async (label) => {
       await wait(70);
@@ -188,6 +188,7 @@ const { chromium } = require("playwright"),
     await move(770, 108);
     await shot("result");
     await wait(2600);
+    if (errors.length) throw new Error(errors.join("\n"));
     stamp("END");
   } finally {
     await browser.close();

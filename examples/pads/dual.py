@@ -16,8 +16,8 @@ from rua import Control, Policy, Profile, Skydive, VisionChat
 
 
 from PIL import ImageDraw
-from examples.pads import world, Judge, COLORS
-from motion import Motion
+from rua.pads import world, Judge, COLORS
+from .motion import Motion
 from rua.panel import font
 
 PROFILE = Profile(

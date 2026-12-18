@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solved-Dive · LIBERO</title>
+<!-- Button variants adapted from shadcn-ui/ui new-york-v4, retrieved 2026-12-18.
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<!-- Adapted from shadcn-ui/ui apps/v4/registry/new-york-v4, blocks/sidebar-07 + ui/sidebar, tabs, switch and button, 2026-12-18. Native DOM port. Lucide React v1.91.0
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<link rel="stylesheet" href="/assets/style.css">
+<body><header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#007aff"/><g fill="none" stroke="#fff" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"><path d="M6 28h14m-7 0v-5L9 13l12-5 5 6m-6 4 1 5 5 1m-1-10 5 1 1 5"/><circle cx="10" cy="13" r="3" fill="#007aff"/><circle cx="13" cy="23" r="2.5" fill="#007aff"/></g></svg>Solved-Dive</div>
+<i class="sep"></i><div class="crumb">LIBERO Spatial <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg> 场景 23</div>
+<div class="spacer"></div><div id="status" role="status">连接仿真…</div>
+<i class="sep"></i>
+<button class="icon" id="help" aria-label="操作指南" title="操作指南"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg></button>
+<button class="icon" data-slot="sidebar-trigger" id="panel" aria-label="切换控制栏" title="切换控制栏 ⌘ B" aria-controls="inspector" aria-expanded="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg></button>
+</header>
+<div data-slot="sidebar-wrapper" id="workspace">
+<main data-slot="sidebar-inset">
+<div class="heading"><h1>把桌子中央的黑碗放到盘子上</h1><div class="scene"><button id="demo" aria-label="演示抓放"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path><circle cx="12" cy="12" r="10"></circle></svg>演示抓放</button><button id="reset" aria-label="重置场景" title="重置场景"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg><span>重置</span></button></div></div>
+<nav aria-label="轨迹编辑"><div data-slot="tabs-list" role="group" aria-label="操作模式"><button id="point" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"></path></svg>点选</button><button id="draw" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="19" cy="5" r="2"></circle><circle cx="5" cy="19" r="2"></circle><path d="M5 17A12 12 0 0 1 17 5"></path></svg>画轨迹</button><button id="aimTab" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>指向</button></div>
+<div id="aimChoice" data-slot="tabs-list" role="group" aria-label="指向方式" hidden><button id="discMode" aria-pressed="true">单图</button><button id="pairMode" aria-pressed="false">双图</button></div><label id="rollbar" hidden><span id="rollText">绕 X 自转</span><input type="range" min="-180" max="180" step="0.1" value="0" id="roll"><output id="twist">0°</output></label><div id="editbar" hidden><button id="flat">等高</button><button id="lift">抬起搬运</button><button id="above" hidden>抬高 120 mm</button><button id="play">预览</button></div><div class="spacer"></div><label class="auto"><input type="checkbox" id="auto" data-slot="switch" role="switch">点完即走</label><i class="sep"></i><button id="undo" class="icon" title="撤销 ⌘ Z" aria-label="撤销"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"></path></svg></button><button id="clear" class="icon" title="清空轨迹" aria-label="清空轨迹"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></nav>
+<section id="views">
+<article id="topview"><canvas width="960" height="720" id="xy" tabindex="0" aria-label="俯视图，选择水平位置"></canvas><div class="tag">桌面俯视 <small>XY</small></div><button class="zoom" aria-label="放大俯视图" title="放大俯视图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg></button><div class="axes"><em>−X</em><em>Y</em></div></article>
+<article id="sideview"><canvas width="960" height="720" id="xz" tabindex="0" aria-label="侧视图，选择高度"></canvas><div class="tag">夹爪侧视 <small>15°</small></div><button class="zoom" aria-label="放大侧视图" title="放大侧视图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg></button><div class="axes"><em>Z</em><em>Y</em></div></article>
+</section>
+<div class="dock"><div class="guide"><div class="step" id="step">1</div><div><strong id="hint">正在连接模拟器</strong><div id="info" aria-live="polite"></div></div></div>
+<div class="run"><button id="swapAB" hidden title="交换两点">B ⇄ A</button><button id="level" hidden>保持高度</button><button id="stop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg>停止</button><button id="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span id="goText">执行航点</span><kbd>↵</kbd></button></div></div>
+<div class="legend"><span id="gripCue">夹爪中心</span><span>规划路径</span><span>实际轨迹</span><button id="ghost" aria-pressed="true" title="切换目标姿态预览，橙色表示逆解有偏差">Ghost</button><button id="xray" aria-pressed="false" title="透视遮挡，显示完整的 Ghost 和路径">透视</button><span id="count"></span></div>
+</main>
+<aside id="inspector" data-slot="sidebar" aria-label="机械臂控制"><div data-slot="sidebar-inner" data-sidebar="sidebar">
+<div class="sidegroup"><h2>全臂预览</h2><article id="preview"><img id="persp" alt="机械臂全景" width="192" height="144"><canvas id="wideGhost" width="480" height="360"></canvas><canvas id="wideRay" width="720" height="540" hidden></canvas><button class="zoom" aria-label="放大透视图" title="放大透视图"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg></button></article></div>
+<div class="sidegroup"><h2>末端位置 <small>mm</small></h2><output id="xyz"><span>X<b>—</b></span><span>Y<b>—</b></span><span>Z<b>—</b></span></output><div id="goal" hidden></div></div>
+<div class="sidegroup"><h2>夹爪 <small id="grip"></small></h2><div class="pair"><button id="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V8"></path><path d="M12 16v-2"></path><path d="M12 22v-2"></path><path d="M12 4V2"></path><path d="M16 12h6"></path><path d="m19 15-3-3 3-3"></path><path d="M2 12h6"></path><path d="m5 15 3-3-3-3"></path></svg>夹紧</button><button id="open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V8"></path><path d="M12 16v-2"></path><path d="M12 22v-2"></path><path d="M12 4V2"></path><path d="m19 15 3-3-3-3"></path><path d="M22 12h-6"></path><path d="m5 15-3-3 3-3"></path><path d="M8 12H2"></path></svg>松开</button></div>
+<div class="rot"><h2>手腕姿态<button id="axesBtn" aria-pressed="true" title="显示或隐藏三轴">显示坐标轴</button></h2>
+<div id="axisDetail"></div><div id="aimAngles"></div><div class="frames" role="group" aria-label="旋转参考系"><button id="world" aria-pressed="true">世界轴</button><button id="tool" aria-pressed="false">夹爪轴</button></div>
+<div class="turnLine" data-turn="x" style="--ink:#ef5147"><div class="turnHead"><i></i><b>Rx</b><span id="anglex">—</span><label><input type="number" step="any" min="-90" max="90" id="degx" value="0" aria-label="Rx 相对旋转角">°</label><button id="applyx" aria-label="执行 Rx 旋转" disabled>旋转</button></div><input id="scalex" type="range" min="-1" max="1" step="any" value="0" aria-label="Rx 旋转，中心为零"><div class="ticks"><button data-deg="-90">−90°</button><button data-deg="-10">−10°</button><button data-deg="-1">−1°</button><button data-deg="0">0°</button><button data-deg="1">+1°</button><button data-deg="10">+10°</button><button data-deg="90">+90°</button></div></div>
+<div class="turnLine" data-turn="y" style="--ink:#15ac65"><div class="turnHead"><i></i><b>Ry</b><span id="angley">—</span><label><input type="number" step="any" min="-90" max="90" id="degy" value="0" aria-label="Ry 相对旋转角">°</label><button id="applyy" aria-label="执行 Ry 旋转" disabled>旋转</button></div><input id="scaley" type="range" min="-1" max="1" step="any" value="0" aria-label="Ry 旋转，中心为零"><div class="ticks"><button data-deg="-90">−90°</button><button data-deg="-10">−10°</button><button data-deg="-1">−1°</button><button data-deg="0">0°</button><button data-deg="1">+1°</button><button data-deg="10">+10°</button><button data-deg="90">+90°</button></div></div>
+<div class="turnLine" data-turn="z" style="--ink:#0a84ff"><div class="turnHead"><i></i><b>Rz</b><span id="anglez">—</span><label><input type="number" step="any" min="-90" max="90" id="degz" value="0" aria-label="Rz 相对旋转角">°</label><button id="applyz" aria-label="执行 Rz 旋转" disabled>旋转</button></div><input id="scalez" type="range" min="-1" max="1" step="any" value="0" aria-label="Rz 旋转，中心为零"><div class="ticks"><button data-deg="-90">−90°</button><button data-deg="-10">−10°</button><button data-deg="-1">−1°</button><button data-deg="0">0°</button><button data-deg="1">+1°</button><button data-deg="10">+10°</button><button data-deg="90">+90°</button></div></div>
+</div></div></div></aside></div>
+<dialog id="tips"><div class="heading"><h2>操作指南</h2><button class="icon" id="dismiss" aria-label="关闭指南"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<h3>点选</h3><p>左图显示桌面和夹指，显示完整臂杆。两图左右方向一致。先在左图点位置，再到右图选高度。也可直接点右图原地升降，或点左图后选「保持高度」。蓝线是规划路径，拖动中间节点调整路径，拖动终点可修正落点。打开「点完即走」后，第二次点选会直接执行。</p>
+<h3>画轨迹</h3><p>先在左图画线，默认等高。抬起搬运会先上抬 9 厘米再平移、下降。夹爪闭合且起终点等高时，落点会比起点高 3.5 厘米，留出松爪空间。拖动蓝线可以改位置或高度。从白圈开始重画整条线。右图点一下空白处，可以在终点垂直升降。预览只显示计划位置，不移动机械臂。</p>
+<h3>双击白圈开合夹爪</h3><p>点选或画轨迹时，先完成或清空路径。双击任一视图中的夹爪中心白圈即可切换夹紧和松开。单击白圈不会移动，拖动仍能画轨迹。</p><h3>单图指向</h3><p>内圆控制指向，圆心竖直向下，边缘水平。拖动外环自转，顺时针为正，逆时针为负。在内圆单击或拖动预览，双击目标方向直接原地转向，双击圆心朝下。双击外环只将自转归零。也可用「原地转向」按钮确认。方向键可微调，按住 Shift 加快。</p><h3>双图指向</h3><p>先在「点选」中移动夹爪。进入「指向」时，当前夹爪中心固定为 A。左图点选 B 的水平位置，再到右图上下移动，点击定高。之后可随时点击或拖动，左图保留高度，右图保留水平位置。在选中的视图按方向键微调 1 mm，按住 Shift 调整 10 mm。橙色表示未找到能固定 A 的姿态，蓝色表示可以尝试原地转向。</p><h3>旋转坐标系</h3><p>红 X、绿 Y、蓝 Z。世界轴固定，夹爪轴随手腕转动，X 沿夹指开合方向，Z 朝指尖。正向遵循右手定则。箭头表示正方向，⊙ 朝向你，⊗ 背向你。</p><p>角度始终显示夹爪相对世界的姿态，按 Rz · Ry · Rx 分解，范围 ±180°，Ry 为 ±90°。直接拖动 Rx、Ry 或 Rz 对应的滑杆。滑杆中间为 0°，向左负转，向右正转。越靠近两端，角度变化越大。可点刻度或输入角度，最小非零指令为 0.1°。点击同一行的旋转按钮执行，滑杆随后归零。轨迹移动保持控制器的目标姿态。</p><h3>Ghost</h3><p>蓝色半透明机械臂显示目标姿态。橙色表示当前逆解有偏差，可能无法到位。预览不检测碰撞，执行时关节角度可能不同。被实物挡住的部分会隐藏，路径的遮挡段显示为淡虚线。点「透视」查看完整预览。</p><h3>键盘</h3><p>用 Tab 选中相机，方向键移动光标，按住 Shift 加速，回车选点。在画面外按回车执行，Esc 停止运动。⌘ Z 撤销，⌘ B 切换控制栏。</p>
+<h3>抓取提示</h3><p>夹住俯视图中碗的右侧边缘，抬起后再移向盘子。演示使用预设航点，重置场景后即可运行。</p></dialog>
+<script type="module" src="/assets/app.mjs"></script>
+</body></html>

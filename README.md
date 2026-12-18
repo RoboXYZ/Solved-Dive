@@ -8,9 +8,9 @@ Solved-Dive gives computer-use agents a new way to control a simulated robot arm
 
 **Two clicks place a 3D waypoint.** Click the handle from above, then set its height from the side. Drag the path to clear the drawer lip. Double-click the dial to turn the wrist in place, or the gripper to grasp.
 
-[![The gripper turns toward the handle, pulls the middle drawer open, picks up the cream cheese and drops it inside.](docs/drawer.gif)](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4)
+[![The gripper turns toward the handle, pulls the middle drawer open, picks up the cream cheese and drops it inside.](docs/assets/drawer.gif)](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4)
 
-**Open a drawer and put the cream cheese inside** · [Watch the full 67-second recording](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4) · [Replay the mouse actions](tests/drawer.cjs)
+**Open a drawer and put the cream cheese inside** · [Watch the full 67-second recording](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4) · [Replay the mouse actions](tests/gui/drawer.cjs)
 
 **32 gestures from setup to retreat** · 26 single clicks and 6 double-clicks, including mode switches. Two double-clicks turn the wrist and four open or close the gripper. The controller handles the joint motion.
 
@@ -59,6 +59,15 @@ python dive.py --help
 Available scenes include `drawer_cheese` (default), `drawer`, `cheese`, `bowl`, `plate` and `stove`. Use [the diagnostics view](http://127.0.0.1:8805/?stats=1) to see the browser's applied frame rate after each movement.
 
 ## Build on Solved-Dive
+
+| To change | Start here |
+| --- | --- |
+| Clicks, paths, wrist dial and previews | [Browser modules](src/solved_dive/web) |
+| Target orientation and roll | [Control](src/solved_dive/control) |
+| LIBERO tasks, arm execution and camera rendering | [Simulation](src/solved_dive/sim) |
+| RGB and depth transports | [Serving](src/solved_dive/serving) |
+| Optional RUA policy and Go worker | [RUA package](packages/rua) |
+| Agent experiments and regression tests | [Examples](examples) · [Tests](tests) |
 
 Read the [architecture, tests and optional RUA adapter](docs/development.md). The separate depth-enabled bowl experiment supports local replay and an opt-in Skydive backend. The video above uses only the RGB console.
 

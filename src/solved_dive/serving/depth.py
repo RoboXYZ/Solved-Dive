@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-only
-import gzip, struct
+import struct
 from concurrent.futures import ThreadPoolExecutor
 import zlib, numpy as np
 import socket, json, threading, queue, time, io, base64, os
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-from arm import Arm
+from http.server import ThreadingHTTPServer
+from .console import ConsoleHandler
+from ..sim.arm import Arm
 
+PORT = int(os.getenv("DEPTH_PORT", "8791"))
 jobs = queue.Queue()
 cancel = threading.Event()
 guard = threading.Lock()
@@ -34,7 +35,7 @@ def pack_view(frame, quality):
 def capture(final):
     # Keep OpenGL on the simulation thread. Encode independent views concurrently.
     work = [
-        pool.submit(pack_view, a.frame(name, w, True), q)
+        pool.submit(pack_view, a.scene.frame(name, w, True), q)
         for name, w, q in [
             ("birdview", 960, 84),
             ("frontview", 960, 84),
@@ -43,7 +44,7 @@ def capture(final):
     ]
     agent = io.BytesIO()
     if final:
-        a.frame("agentview", 256).save(agent, "WEBP", quality=60, method=0)
+        a.scene.frame("agentview", 256).save(agent, "WEBP", quality=60, method=0)
     frames = [job.result() for job in work]
     images, depths = map(list, zip(*frames))
     if not final:
@@ -60,7 +61,7 @@ def compact(msg):
     # MuJoCo quaternions (w,x,y,z) and positions share one fixed-size record.
     # 0.1 mm position resolution, full state supplied at the end of each action.
     d = a.env.sim.data._data
-    indices = a.movers
+    indices = a.scene.movers
     buf = np.empty((len(indices) + 1, 7), dtype="<i2")
     buf[:-1, :4] = np.rint(d.xquat[indices] * 32767)
     buf[:-1, 4:] = np.rint(d.xpos[indices] * 10000).clip(-32767, 32767)
@@ -97,7 +98,7 @@ def snapshot(note=""):
     global state, packet, busy, frame_id, frame_requested
     version = time.time_ns() // 1000
     details = a.state()
-    details["live"] = a.live_pose()
+    details["live"] = a.scene.live_pose()
     details["trace"] = [[round(v, 4) for v in p] for p in details["trace"][-80:]]
     with guard:
         if listeners and busy:
@@ -113,8 +114,7 @@ def snapshot(note=""):
         )
 
 
-class Handler(BaseHTTPRequestHandler):
-    protocol_version = "HTTP/1.1"
+class Handler(ConsoleHandler):
 
     def events(self):
         self.send_response(200)
@@ -147,32 +147,10 @@ class Handler(BaseHTTPRequestHandler):
             with guard:
                 listeners.discard(ch)
 
-    def log_message(self, *args):
-        pass
-
-    def send(self, data, mime="application/json", stamp=None, cache=False):
-        self.send_response(200)
-        self.send_header("Content-Type", mime)
-        self.send_header(
-            "Cache-Control", "private,max-age=86400" if cache else "no-store"
-        )
-        if stamp:
-            self.send_header("X-Frame", str(stamp))
-        if (
-            mime.startswith(("text/html", "application/json"))
-            and len(data) > 1024
-            and "gzip" in self.headers.get("Accept-Encoding", "")
-        ):
-            data = gzip.compress(data, compresslevel=3)
-            self.send_header("Content-Encoding", "gzip")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
     def do_GET(self):
-        if self.path.partition("?")[0] == "/":
-            self.send(Path("index.html").read_bytes(), "text/html; charset=utf-8")
-        elif self.path in ("/events?view=hd", "/events?view=fluid"):
+        if self.serve_console():
+            return
+        if self.path in ("/events?view=hd", "/events?view=fluid"):
             self.events()
         elif self.path == "/events?view=side15":
             self.send_response(204)
@@ -213,7 +191,7 @@ class Handler(BaseHTTPRequestHandler):
         if (
             self.path != "/action"
             or self.headers.get("X-Arm") != "1"
-            or self.headers.get("Host") not in ("localhost:8791", "127.0.0.1:8791")
+            or self.headers.get("Host") not in (f"localhost:{PORT}", f"127.0.0.1:{PORT}")
         ):
             return self.send_error(403)
         try:
@@ -246,7 +224,7 @@ def progress():
         return
     last_pos = now
     msg = dict(
-        live=a.live_pose(),
+        live=a.scene.live_pose(),
         q=a.env.sim.data._data.qpos[:9].round(6).tolist(),
         basis=a.orientation().as_matrix().tolist(),
         pos=a.pos.tolist(),
@@ -274,9 +252,9 @@ def progress():
 if __name__ == "__main__":
     a = Arm()
     fallback_until = 0
-    scene = a.live_scene()
+    scene = a.scene.live_scene()
     snapshot()
-    http = ThreadingHTTPServer(("127.0.0.1", 8791), Handler)
+    http = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     threading.Thread(target=http.serve_forever, daemon=True).start()
     print("ready", os.getpid())
     try:

@@ -1,8 +1,8 @@
 # Third-party software and media
 
-Solved-Dive includes [skydive-RUA at 31199fc](https://github.com/Roboparty/skydive-RUA/tree/31199fc2e7154d96ed7731cc0c96e826104120c1), copyright 2026 RoboParty, GPL-3.0-only. The rua and service directories and the included pad example files retain the upstream source. See [NOTICE](NOTICE) for modifications.
+Solved-Dive includes [skydive-RUA at 31199fc](https://github.com/Roboparty/skydive-RUA/tree/31199fc2e7154d96ed7731cc0c96e826104120c1), copyright 2026 RoboParty, GPL-3.0-only. The [RUA package](packages/rua) contains the Python policy, pad example and Go worker. The Python CLI imports the pad example from its package. See [NOTICE](NOTICE) for modifications.
 
-The LIBERO console uses separately installed [hf-libero](https://pypi.org/project/hf-libero/0.1.3/), [robosuite](https://github.com/ARISE-Initiative/robosuite), [SciPy](https://scipy.org/) and the packages in [requirements.txt](requirements.txt). Rendered footage shows [LIBERO assets](https://huggingface.co/datasets/lerobot/libero-assets) and robot models. Original assets and third-party rights remain with their respective owners. No asset bundle, weights or dataset is redistributed. The HTML includes the MIT notice for button styles adapted from shadcn/ui.
+The LIBERO console uses separately installed [hf-libero](https://pypi.org/project/hf-libero/0.1.3/), [robosuite](https://github.com/ARISE-Initiative/robosuite), [SciPy](https://scipy.org/) and the packages in [pyproject.toml](pyproject.toml). Rendered footage shows [LIBERO assets](https://huggingface.co/datasets/lerobot/libero-assets) and robot models. Original assets and third-party rights remain with their respective owners. No asset bundle, weights or dataset is redistributed. The HTML includes the MIT notice for button styles adapted from shadcn/ui.
 
 ## Upstream skydive-RUA notices
 
@@ -23,10 +23,10 @@ Consult the exact distribution and its bundled notices when redistributing depen
 
 ## Transport
 
-- The Go service uses [Pion WebRTC](https://github.com/pion/webrtc) v4.2.30 under the MIT license. The [module list](service/go.mod) pins the dependencies. The Go runtime and dependency license texts are reproduced in [ruad-dependencies.txt](LICENSES/ruad-dependencies.txt).
+- The Go service uses [Pion WebRTC](https://github.com/pion/webrtc) v4.2.30 under the MIT license. The [module list](packages/rua/service/go.mod) pins the dependencies. The Go runtime and dependency license texts are reproduced in [ruad-dependencies.txt](LICENSES/ruad-dependencies.txt).
 - The session and command implementation was informed by [Freefall](https://github.com/colonelpanic8/freefall/tree/c75629e1faadadfbb69471316d3f8ea57ed35209), copyright 2026 Ivan Malison. See the [MIT notice](LICENSES/Freefall.txt). RUA uses its own peer and does not ship Freefall executables.
 - The live extra installs [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) as an encoder fallback. Its platform wheels may include an FFmpeg build. Refer to the installed distribution for component terms.
 
-The pad scene is constructed procedurally in [examples/pads.py](examples/pads.py). The example images and video were rendered from that scene. The panel uses available system fonts with a Pillow fallback. This repository ships no font files, model weights, external robot assets or credentials.
+The pad scene is constructed procedurally in [pads.py](packages/rua/src/rua/pads.py). The example images and video were rendered from that scene. The panel uses available system fonts with a Pillow fallback. This repository ships no font files, model weights, external robot assets or credentials.
 
 The name Skydive refers to the research context. RoboParty maintains this independent project. Access to external model services is governed by the selected provider's terms.
