@@ -1,0 +1,10 @@
+.tmp/
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+.DS_Store
+.ruff_cache/
+runs/
+*.webm
+*.mp4
