@@ -2,17 +2,19 @@
 
 **从操作电脑到操控机器人 · CUA → RUA**
 
-[English](../README.md) · [开发与测试](development.md) · [下载原速录像](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4)
+[English](../README.md) · [开发与测试](development.md) · [下载原速录像](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/skydive-drawer.mp4)
 
 Solved-Dive 提出一种连接 CUA 与 RUA 的新交互方式。人和智能体共用同一个浏览器界面，看两幅 RGB 画面，用熟悉的点击、拖动和双击操控仿真机械臂。系统将手势转换为三维运动，再通过相机画面反馈结果。
 
 **两次点击确定一个三维航点。** 俯视图点中抽屉把手，侧视图确定高度。需要绕开抽屉边缘时，直接拖动轨迹。双击转盘原地转腕，双击夹爪中心完成抓放。
 
-![转腕抓住把手，拉开中层抽屉，回正后抓取奶酪并放入抽屉](assets/drawer.gif)
+[![Skydive 重新抓住把手，拉开中层抽屉，放入奶酪后撤离](assets/drawer.gif)](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/skydive-drawer.mp4)
 
-动图以 4 倍速播放。原录像约 67 秒，仿真运行在 2× 档位。我们用浏览器脚本在种子 41 的同一场景连续操作，两次转腕均一次完成，方向误差分别为 0.06° 和 0.07°。奶酪是否入屉由最后的俯视图确认。这是自定义组合任务，不能作为 LIBERO 官方成绩或模型自主操作成功率。
+**Skydive 拉开中层抽屉，把奶酪放进去** · [下载完整的 89 秒录像](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/skydive-drawer.mp4)
 
-**从开启「点完即走」到退臂，共 32 次手势。** 包含模式切换在内，脚本执行了 26 次单击和 6 次双击。其中 2 次双击用于转腕，4 次用于开合夹爪。具体的关节运动由控制器完成。
+第一次没拉开，Skydive 松开夹爪，重新对准把手，第二次成功拉开抽屉。随后它抓起奶酪，放进抽屉，撤开夹爪。全程由 Skydive 根据浏览器画面和操作提示选择落点，共 **30 次单击、8 次双击**。
+
+动图和录像均按原速播放，保留了规划等待和重试过程。仿真机械臂运行在极速档。这是一次 LIBERO 自定义任务实录，最后的俯视画面可见奶酪留在抽屉内。
 
 ## 第一次运行
 

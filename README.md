@@ -8,13 +8,13 @@ Solved-Dive gives computer-use agents a new way to control a simulated robot arm
 
 **Two clicks place a 3D waypoint.** Click the handle from above, then set its height from the side. Drag the path to clear the drawer lip. Double-click the dial to turn the wrist in place, or the gripper to grasp.
 
-[![The gripper turns toward the handle, pulls the middle drawer open, picks up the cream cheese and drops it inside.](docs/assets/drawer.gif)](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4)
+[![Skydive retries its grip, opens the middle drawer, places the cream cheese inside and withdraws.](docs/assets/drawer.gif)](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/skydive-drawer.mp4)
 
-**Open a drawer and put the cream cheese inside** · [Watch the full 67-second recording](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/drawer-cheese.mp4) · [Replay the mouse actions](tests/gui/drawer.cjs)
+**Skydive opens the drawer and puts the cream cheese inside** · [Download the full 89-second recording](https://github.com/RoboXYZ/Solved-Dive/releases/download/v0.1.0/skydive-drawer.mp4)
 
-**32 gestures from setup to retreat** · 26 single clicks and 6 double-clicks, including mode switches. Two double-clicks turn the wrist and four open or close the gripper. The controller handles the joint motion.
+The first pull missed. Skydive tried again, opened the drawer and moved the cheese inside using **30 clicks and 8 double-clicks** across the full task. It chose each gesture from the browser view and on-screen guidance.
 
-The GIF plays at 4×. The recording shows one continuous run at 2× simulation pacing, using scripted browser clicks on seed 41. Both turns finished on the first attempt, with final errors of 0.06° and 0.07°. The last overhead view shows the cheese in the drawer. This is a custom goal on a LIBERO scene, judged visually. It does not measure autonomous model performance.
+The GIF and video play at 1×, including planning time and the retry. The simulator ran at maximum speed. We verified the final placement visually in this single run on a custom LIBERO task.
 
 ## Quick start
 
